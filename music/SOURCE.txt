@@ -1,0 +1,10 @@
+별빛여관 배경음악 — 모두 CC0 1.0 (퍼블릭 도메인 헌정 · https://creativecommons.org/publicdomain/zero/1.0/)
+확인한 날: 2026-12-02 · 각 곡 페이지의 License(s) 칸이 「CC0」인 것을 보고 받음
+
+day1.mp3  Town1 - Home Town (Juhani Junkala) · JRPG Pack 2 Towns · https://opengameart.org/content/jrpg-pack-2-towns
+          팩 안 INFO.txt: "These music tracks have been released under CC0 creative commons license. You can do anything you want with these tunes."
+day2.mp3  Town2 - Where Time Stands Still (Juhani Junkala) · 같은 팩
+night.mp3 Calm4 - Sand Castles (Juhani Junkala) · JRPG Pack 4 Calm · https://opengameart.org/content/jrpg-pack-4-calm (팩 안 INFO.txt 같은 글)
+spa.mp3   Hot Springs Town (Kistol) · https://opengameart.org/content/hot-springs-town · 페이지 글: "No credits necessary, though you may credit me as Kistol if you would like."
+
+바꾼 것: day1 · day2 · night는 원본 ogg를 mp3 128kbps로(아이폰) · spa는 원본 mp3 그대로. 팩의 나머지 곡은 넣지 않음
