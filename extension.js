@@ -38,7 +38,7 @@
     if (host) { host.hidden = false; window.__innResume?.(); return; }
     host = document.createElement("div"); host.id = "byeolbit-inn-host"; const root = host.attachShadow({ mode: "open" });
     const s = document.createElement("style"); s.textContent = CSS; const wrap = document.createElement("div"); wrap.innerHTML = BODY; root.append(s, ...wrap.childNodes); document.body.appendChild(host);
-    Object.assign(window, { __innRoot: root, InnAtlasSrc: ATLAS, InnHost: { people }, InnClose: close }, MUSIC ? { InnMusicSrc: musicSrc } : { InnNoMusic: true });
+    Object.assign(window, { __innRoot: root, InnAtlasSrc: ATLAS, InnHost: { people }, InnClose: close, InnHidden: () => !host || host.hidden }, MUSIC ? { InnMusicSrc: musicSrc } : { InnNoMusic: true });
     if (MUSIC) try { if (!localStorage.getItem(KEY)) localStorage.setItem(KEY, JSON.stringify({ game: "inn", v: 1, opt: { music: false } })); } catch { /* 없음 */ } // 처음엔 음악 꺼짐
     run();
   }
@@ -1055,10 +1055,10 @@ window.InnInfo = function (url) { return ["별빛여관 0.10.3","게임 코드�
   $("rush").addEventListener("pointerdown", (e) => { e.preventDefault(); sound.wake(); input.rush = true; });
   $("rush").addEventListener("click", (e) => { if (e.detail === 0) input.rush = true; });
   const KEYS = { ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0], ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1] };
-  addEventListener("keydown", (e) => { if (dead || e.target.closest?.("textarea, input")) return; if (e.code === "Space" && !sheetOpen()) { input.rush = true; e.preventDefault(); } if (KEYS[e.code]) { keys.add(e.code); e.preventDefault(); sound.wake(); } if (e.code === "Escape" && w.rub) { rubClose(); e.stopPropagation(); } else if (e.code === "Escape" && sheetOpen()) { closeSheet(); e.stopPropagation(); } });
+  addEventListener("keydown", (e) => { if (dead || window.InnHidden() || e.composedPath().some((n) => n.isContentEditable || /^(TEXTAREA|INPUT|SELECT)$/.test(n.tagName || ""))) return; if (e.code === "Space" && !sheetOpen()) { input.rush = true; e.preventDefault(); } if (KEYS[e.code]) { keys.add(e.code); e.preventDefault(); sound.wake(); } if (e.code === "Escape" && w.rub) { rubClose(); e.stopPropagation(); } else if (e.code === "Escape" && sheetOpen()) { closeSheet(); e.stopPropagation(); } });
   addEventListener("keyup", (e) => keys.delete(e.code));
   addEventListener("blur", () => { keys.clear(); if (pid !== null) endJoy(); });
-  document.addEventListener("touchmove", (e) => { if (!e.target.closest?.(".sheet-card")) e.preventDefault(); }, { passive: false });
+  window.__innRoot.addEventListener("touchmove", (e) => { if (!e.composedPath().some((n) => n.classList?.contains("sheet-card"))) e.preventDefault(); }, { passive: false });
   const readInput = () => { let x = input.x, y = input.y; for (const k of keys) { x += KEYS[k][0]; y += KEYS[k][1]; } const r = input.rush; input.rush = false; return { x, y, rush: r }; };
   const sound = {
     ac: null,
@@ -1296,11 +1296,11 @@ window.InnInfo = function (url) { return ["별빛여관 0.10.3","게임 코드�
   function verCheck() { if (!window.InnVer) return; const s = document.createElement("script"); s.src = "version.js?t=" + Date.now(); s.onerror = () => s.remove(); s.onload = () => { s.remove(); const v = window.InnLatest; let tried = ""; try { tried = sessionStorage.getItem("inn.reload") || ""; } catch {} if (typeof v === "string" && v && v !== window.InnVer && tried !== v) { try { sessionStorage.setItem("inn.reload", v); } catch {} save(); location.reload(); } }; document.head.appendChild(s); }
   addEventListener("pageshow", (e) => { if (e.persisted) verCheck(); }); verCheck();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) verCheck(); });
-  document.addEventListener("visibilitychange", () => { music.t = 0; music.sync(); if (document.hidden) { hidAt = Date.now(); save(); cancelAnimationFrame(raf); raf = 0; keys.clear(); if (pid !== null) endJoy(); } else if (!raf) { const ms = Date.now() - hidAt; if (hidAt && ms > 60000) { R.catchUp(w, ms); hudKey = ""; if (!sheetOpen()) awaySheet(); } last = 0; raf = requestAnimationFrame(tick); } });
+  document.addEventListener("visibilitychange", () => { music.t = 0; if (!dead) music.sync(); if (document.hidden) { hidAt = Date.now(); save(); cancelAnimationFrame(raf); raf = 0; keys.clear(); if (pid !== null) endJoy(); } else if (!raf) { const ms = Date.now() - hidAt; if (hidAt && ms > 60000) { R.catchUp(w, ms); hudKey = ""; if (!sheetOpen()) awaySheet(); } last = 0; raf = requestAnimationFrame(tick); } });
   addEventListener("pagehide", () => { save(); dead = true; music.stop(); });
   window.__innPause = () => { save(); dead = true; music.stop(); keys.clear(); if (raf) cancelAnimationFrame(raf); raf = 0; };
   window.__innResume = () => { dead = false; last = 0; if (!raf && !document.hidden) raf = requestAnimationFrame(tick); };
-  addEventListener("pageshow", (e) => { if (!e.persisted) return; dead = false; last = 0; if (!raf && !document.hidden) raf = requestAnimationFrame(tick); });
+  addEventListener("pageshow", (e) => { if (!e.persisted || window.InnHidden()) return; dead = false; last = 0; if (!raf && !document.hidden) raf = requestAnimationFrame(tick); });
   raf = requestAnimationFrame(tick);
   awaySheet();
   window.__inn = { get w() { return w; }, R, info: () => ({ frames, drawn, Z, S, mx, my, VW, VH, ox, oy, w: cv.width, h: cv.height }), even, slow, sharp: () => { ds = []; trial = null; hold = good = 0; setCap(3); }, frame: (dt, inp) => { R.step(w, dt, inp); w.events.length = 0; draw(dt); }, hintBoxes, ptrs, input, regSheet, regPage, menu, rubClose, introSheet, crewSheet, awaySheet, closeSheet, restart, save };
