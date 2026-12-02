@@ -1,0 +1,39 @@
+별빛여관 - 쓰는 조건
+
+이 게임은 두 조건으로 나누어 내놓습니다. 어느 쪽이든 출처로 「별빛여관」 이름과 홈페이지 주소를 적어 주세요.
+
+1. 코드 (index.html, *.js, *.css) - MIT License
+
+Copyright (c) 2026 별빛여관
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2. 그림 (extension.js 안의 그림) - CC BY 4.0
+
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+출처를 적으면 쓰고, 고치고, 나눌 수 있습니다. 고쳤으면 고쳤다고 적어 주세요.
+
+3. 글꼴 (extension.js 안) - SIL Open Font License 1.1
+
+Copyright (c) 2019-2025 Lee Minseo. 전문은 OFL.txt에 있습니다.
+
+
+배경음악 (music/ · 자세한 출처는 music/SOURCE.txt) — 모두 CC0 1.0 · 확장은 켤 때만 받아요
